@@ -1,34 +1,12 @@
 """Masked causal forecasting models shared by both telemetry benchmarks."""
-from dataclasses import dataclass
-
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 import torch
 from torch import nn
 
-WINDOW = 16
-MIN_CONTEXT = 4
+from telemetry import MIN_CONTEXT, WINDOW, Scale
+
 METHODS = ("rolling_median", "temporal_cnn")
-
-
-@dataclass(frozen=True)
-class Scale:
-    center: float
-    spread: float
-
-    @classmethod
-    def fit(cls, values):
-        finite = np.asarray(values)[np.isfinite(values)]
-        if len(finite) == 0:
-            raise ValueError("A channel needs observed training data.")
-        center = float(np.median(finite))
-        mad = float(np.median(np.abs(finite - center))) * 1.4826
-        spread = mad or float(np.std(finite))
-        return cls(center, spread if spread > 0 else max(abs(center) * 1e-5, 1e-8))
-
-    def apply(self, values):
-        normalized = (np.asarray(values, dtype=np.float32) - self.center) / self.spread
-        return np.clip(normalized, -24, 24).astype(np.float32)
 
 
 def windows(series):

@@ -1,0 +1,36 @@
+{
+  "release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+  "timebase": "synthetic_sample_clock",
+  "summary": {
+    "windows": 1,
+    "reviewed_slots": 8640,
+    "scored_slots": 8636,
+    "coverage": 0.999537037037037,
+    "reference_events": 3,
+    "matched_events": 0,
+    "false_alerts": 2,
+    "missed_events": 3,
+    "event_precision": 0.0,
+    "event_recall": 0.0,
+    "false_events_per_1000_scored": 0.2315886984715146,
+    "median_delay_samples": null
+  },
+  "by_mode": {
+    "archived_SMAP": {
+      "windows": 1,
+      "reviewed_slots": 8640,
+      "scored_slots": 8636,
+      "coverage": 0.999537037037037,
+      "reference_events": 3,
+      "matched_events": 0,
+      "false_alerts": 2,
+      "missed_events": 3,
+      "event_precision": 0.0,
+      "event_recall": 0.0,
+      "false_events_per_1000_scored": 0.2315886984715146,
+      "median_delay_samples": null
+    }
+  },
+  "acceptance_checks": {},
+  "all_configured_checks_met": null
+}

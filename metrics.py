@@ -2,6 +2,8 @@
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+from telemetry import ratio
+
 
 def percentile(values, quantile):
     values = np.asarray(values)
@@ -26,7 +28,11 @@ def confirmed_alarms(score, threshold):
 
 
 def event_counts(truth, alerts):
-    actual, predicted = intervals(truth), intervals(alerts)
+    return match_intervals(intervals(truth), intervals(alerts))
+
+
+def match_intervals(actual, predicted):
+    """One-to-one greedy matching on sorted, non-overlapping half-open intervals."""
     i, j = 0, 0
     delays = []
     while i < len(actual) and j < len(predicted):
@@ -60,7 +66,3 @@ def classification(labels, alerts, score):
         "false_alerts_per_100_nominal_segments": 100 * ratio(fp, fp + tn),
         "tp": tp, "fp": fp, "fn": fn, "tn": tn,
     }
-
-
-def ratio(numerator, denominator):
-    return numerator / denominator if denominator else 0.0

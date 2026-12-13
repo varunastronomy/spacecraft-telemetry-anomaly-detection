@@ -4,6 +4,10 @@ Project 1 of the Digantara portfolio. A CPU benchmark and scoring tool for histo
 
 ![Clean and missing-data anomaly F1 from held-out spacecraft telemetry](example/benchmark-comparison.png)
 
+## Shadow replay upgrades
+
+A validation-selected rolling policy reduced unmatched alerts on the historical NASA test from **438 to 375**, while the number of matched events went from **58 to 56**. The restartable replay validates the telemetry schema, journals alerts and checkpoints, monitors data quality, and supports versioned rollback. A local test replay verified restarts and rollback on **12,258 recorded readings** with controlled input faults. [Shadow runbook](SHADOW_MODE.md) · [Policy comparison](example/policy-validation.json) · [Replay verification](example/shadow-verification.json)
+
 ## Results
 
 | Holdout and scoring unit | Model | As released F1 | Added gaps F1 |

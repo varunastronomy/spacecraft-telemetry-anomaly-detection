@@ -1,0 +1,300 @@
+{
+  "data": "Historical NASA traces with a synthetic clock, gaps, bad inputs, retry, and a level shift",
+  "channels": [
+    "E-13",
+    "C-1",
+    "A-1"
+  ],
+  "input_rows": 12264,
+  "restart_matches_one_pass": true,
+  "matches_batch_scores_and_alarms": true,
+  "retry_preserves_scoring_state": true,
+  "rollback_matches_old_policy_one_pass": true,
+  "selected_release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+  "baseline_release": "125d3c908ed07b70078b5e690b3e2841789efe47ffdffe0aa3cd17ede45a9248",
+  "selected_replay_chunks": [
+    {
+      "release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+      "name": "nasa-historical-selected",
+      "accepted": 6126,
+      "rejected": {
+        "late_sample": 1,
+        "duplicate": 1,
+        "conflicting_duplicate": 1,
+        "wrong_unit": 1,
+        "invalid_timestamp": 1,
+        "off_cadence": 1
+      },
+      "wall_seconds": 0.159581,
+      "peak_rss_mib": 22.547
+    },
+    {
+      "release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+      "name": "nasa-historical-selected",
+      "accepted": 6132,
+      "rejected": {},
+      "wall_seconds": 0.152475,
+      "peak_rss_mib": 22.758
+    }
+  ],
+  "one_pass": {
+    "release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+    "name": "nasa-historical-selected",
+    "accepted": 12258,
+    "rejected": {
+      "late_sample": 1,
+      "duplicate": 1,
+      "conflicting_duplicate": 1,
+      "wrong_unit": 1,
+      "invalid_timestamp": 1,
+      "off_cadence": 1
+    },
+    "wall_seconds": 0.368261,
+    "peak_rss_mib": 23.184,
+    "accepted_rows_per_second": 33286.2
+  },
+  "batched_profile": {
+    "rows_per_full_batch": 512,
+    "full_batches_timed": 23,
+    "p95_full_batch_wall_ms_including_commit": 32.464,
+    "peak_replay_process_rss_mib": 22.176,
+    "matches_one_pass": true
+  },
+  "retry": {
+    "release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+    "name": "nasa-historical-selected",
+    "accepted": 0,
+    "rejected": {
+      "duplicate": 6127,
+      "late_sample": 1,
+      "conflicting_duplicate": 1,
+      "wrong_unit": 1,
+      "invalid_timestamp": 1,
+      "off_cadence": 1
+    },
+    "wall_seconds": 0.072502,
+    "peak_rss_mib": 22.586
+  },
+  "rollback_resume": {
+    "release": "125d3c908ed07b70078b5e690b3e2841789efe47ffdffe0aa3cd17ede45a9248",
+    "name": "nasa-historical-baseline",
+    "accepted": 6132,
+    "rejected": {},
+    "wall_seconds": 0.170376,
+    "peak_rss_mib": 22.746
+  },
+  "monitor": {
+    "release": "5d8371a17b5eb7e6c619592975e8ca97ebd2af76919ca350547df71c5fa4531f",
+    "name": "nasa-historical-selected",
+    "timebase": "synthetic_sample_clock",
+    "input_rejections": {
+      "late_sample": 2,
+      "duplicate": 6128,
+      "conflicting_duplicate": 2,
+      "wrong_unit": 2,
+      "invalid_timestamp": 2,
+      "off_cadence": 2
+    },
+    "channels": {
+      "A-1": {
+        "span_slots": 5000,
+        "accepted_rows": 5000,
+        "observed": 5000,
+        "scored": 4996,
+        "implicit_missing_slots": 0,
+        "explicit_missing_values": 0,
+        "scored_fraction": 0.9992,
+        "observed_fraction_outside_reference": 1.0,
+        "alert_events": 1,
+        "alerted_slots": 4995,
+        "alert_events_per_1000_scored": 0.20016012810248196,
+        "flags": [
+          "reference_range_drift",
+          "alert_rate_exceeded"
+        ],
+        "latest_slot": 4999,
+        "cadence_ms": 1000
+      },
+      "C-1": {
+        "span_slots": 2264,
+        "accepted_rows": 2264,
+        "observed": 2263,
+        "scored": 2259,
+        "implicit_missing_slots": 0,
+        "explicit_missing_values": 1,
+        "scored_fraction": 0.997791519434629,
+        "observed_fraction_outside_reference": 0.07070260715863898,
+        "alert_events": 4,
+        "alerted_slots": 12,
+        "alert_events_per_1000_scored": 1.7706949977866313,
+        "flags": [
+          "alert_rate_exceeded"
+        ],
+        "latest_slot": 2263,
+        "cadence_ms": 1000
+      },
+      "E-13": {
+        "span_slots": 5000,
+        "accepted_rows": 4994,
+        "observed": 4994,
+        "scored": 4990,
+        "implicit_missing_slots": 6,
+        "explicit_missing_values": 0,
+        "scored_fraction": 0.998,
+        "observed_fraction_outside_reference": 0.12294753704445334,
+        "alert_events": 1,
+        "alerted_slots": 2,
+        "alert_events_per_1000_scored": 0.20040080160320642,
+        "flags": [
+          "alert_rate_exceeded"
+        ],
+        "latest_slot": 4999,
+        "cadence_ms": 1000
+      }
+    },
+    "channels_without_data": [
+      "A-2",
+      "A-3",
+      "A-4",
+      "A-5",
+      "A-6",
+      "A-7",
+      "A-8",
+      "A-9",
+      "B-1",
+      "C-2",
+      "D-1",
+      "D-11",
+      "D-12",
+      "D-13",
+      "D-14",
+      "D-15",
+      "D-16",
+      "D-2",
+      "D-3",
+      "D-4",
+      "D-5",
+      "D-6",
+      "D-7",
+      "D-8",
+      "D-9",
+      "E-1",
+      "E-10",
+      "E-11",
+      "E-12",
+      "E-2",
+      "E-3",
+      "E-4",
+      "E-5",
+      "E-6",
+      "E-7",
+      "E-8",
+      "E-9",
+      "F-1",
+      "F-2",
+      "F-3",
+      "F-4",
+      "F-5",
+      "F-7",
+      "F-8",
+      "G-1",
+      "G-2",
+      "G-3",
+      "G-4",
+      "G-6",
+      "G-7",
+      "M-1",
+      "M-2",
+      "M-3",
+      "M-4",
+      "M-5",
+      "M-6",
+      "M-7",
+      "P-1",
+      "P-10",
+      "P-11",
+      "P-14",
+      "P-15",
+      "P-2",
+      "P-3",
+      "P-4",
+      "P-7",
+      "R-1",
+      "S-1",
+      "S-2",
+      "T-1",
+      "T-12",
+      "T-13",
+      "T-2",
+      "T-3",
+      "T-4",
+      "T-5",
+      "T-8",
+      "T-9"
+    ],
+    "monitor_thresholds": {
+      "min_coverage": 0.9,
+      "max_outside_reference": 0.15,
+      "alert_events_per_1000": 0.11274881613743055,
+      "min_scored_samples": 100
+    },
+    "recent_slots": 1024,
+    "recent_channels": {
+      "A-1": {
+        "span_slots": 1024,
+        "accepted_rows": 1024,
+        "observed": 1024,
+        "scored": 1024,
+        "implicit_missing_slots": 0,
+        "explicit_missing_values": 0,
+        "scored_fraction": 1.0,
+        "observed_fraction_outside_reference": 1.0,
+        "alert_events": 0,
+        "alerted_slots": 1024,
+        "alert_events_per_1000_scored": 0.0,
+        "flags": [
+          "reference_range_drift"
+        ],
+        "latest_slot": 4999,
+        "cadence_ms": 1000
+      },
+      "C-1": {
+        "span_slots": 1024,
+        "accepted_rows": 1024,
+        "observed": 1024,
+        "scored": 1024,
+        "implicit_missing_slots": 0,
+        "explicit_missing_values": 0,
+        "scored_fraction": 1.0,
+        "observed_fraction_outside_reference": 0.033203125,
+        "alert_events": 1,
+        "alerted_slots": 3,
+        "alert_events_per_1000_scored": 0.9765625,
+        "flags": [
+          "alert_rate_exceeded"
+        ],
+        "latest_slot": 2263,
+        "cadence_ms": 1000
+      },
+      "E-13": {
+        "span_slots": 1024,
+        "accepted_rows": 1024,
+        "observed": 1024,
+        "scored": 1024,
+        "implicit_missing_slots": 0,
+        "explicit_missing_values": 0,
+        "scored_fraction": 1.0,
+        "observed_fraction_outside_reference": 0.1357421875,
+        "alert_events": 1,
+        "alerted_slots": 2,
+        "alert_events_per_1000_scored": 0.9765625,
+        "flags": [
+          "alert_rate_exceeded"
+        ],
+        "latest_slot": 4999,
+        "cadence_ms": 1000
+      }
+    },
+    "p95_row_processing_us_excluding_db_insert_and_batch_commit": 22.82
+  }
+}
