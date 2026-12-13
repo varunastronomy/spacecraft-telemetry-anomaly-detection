@@ -1,0 +1,92 @@
+{
+  "esa_official": {
+    "metrics": {
+      "clean": {
+        "evaluated_segments": 529,
+        "anomalous_segments": 113,
+        "coverage": 1.0,
+        "precision": 0.8148148148148148,
+        "recall": 0.9734513274336283,
+        "balanced_accuracy": 0.9566775867937372,
+        "f1": 0.8870967741935484,
+        "average_precision": 0.9730684351968624,
+        "roc_auc": 0.9921502722940776,
+        "false_alerts_per_100_nominal_segments": 6.009615384615385,
+        "tp": 110,
+        "fp": 25,
+        "fn": 3,
+        "tn": 391,
+        "input_availability": 1.0
+      },
+      "missing_bursts": {
+        "evaluated_segments": 529,
+        "anomalous_segments": 113,
+        "coverage": 1.0,
+        "precision": 0.8095238095238095,
+        "recall": 0.9026548672566371,
+        "balanced_accuracy": 0.9224812797821647,
+        "f1": 0.8535564853556485,
+        "average_precision": 0.9411123117992681,
+        "roc_auc": 0.9715154867256637,
+        "false_alerts_per_100_nominal_segments": 5.769230769230769,
+        "tp": 102,
+        "fp": 24,
+        "fn": 11,
+        "tn": 392,
+        "input_availability": 0.8413075400625678
+      }
+    },
+    "threshold": 0.3750000000000001,
+    "validation_f1": 0.925764192139738,
+    "fit_segments": 1271,
+    "positive_fit_segments": 207,
+    "validation_segments": 323,
+    "test_segments": 529,
+    "boundary_exclusions": 0
+  },
+  "esa_chronological": {
+    "metrics": {
+      "clean": {
+        "evaluated_segments": 425,
+        "anomalous_segments": 140,
+        "coverage": 1.0,
+        "precision": 0.8698630136986302,
+        "recall": 0.9071428571428571,
+        "balanced_accuracy": 0.9202380952380953,
+        "f1": 0.8881118881118881,
+        "average_precision": 0.9476964551543695,
+        "roc_auc": 0.9532080200501253,
+        "false_alerts_per_100_nominal_segments": 6.666666666666667,
+        "tp": 127,
+        "fp": 19,
+        "fn": 13,
+        "tn": 266,
+        "input_availability": 1.0
+      },
+      "missing_bursts": {
+        "evaluated_segments": 425,
+        "anomalous_segments": 140,
+        "coverage": 1.0,
+        "precision": 0.8692307692307693,
+        "recall": 0.8071428571428572,
+        "balanced_accuracy": 0.8737468671679198,
+        "f1": 0.837037037037037,
+        "average_precision": 0.914459785243432,
+        "roc_auc": 0.9280952380952382,
+        "false_alerts_per_100_nominal_segments": 5.964912280701754,
+        "tp": 113,
+        "fp": 17,
+        "fn": 27,
+        "tn": 268,
+        "input_availability": 0.8426741567171318
+      }
+    },
+    "threshold": 0.3750000000000001,
+    "validation_f1": 0.8245614035087719,
+    "fit_segments": 1267,
+    "positive_fit_segments": 177,
+    "validation_segments": 419,
+    "test_segments": 425,
+    "boundary_exclusions": 12
+  }
+}

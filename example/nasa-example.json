@@ -1,0 +1,5 @@
+{
+  "mission": "SMAP",
+  "channel": "E-13",
+  "selection": "Longest illustrative trace with a CNN match and false alert, preferring a trace with a miss."
+}
