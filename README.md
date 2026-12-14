@@ -1,12 +1,32 @@
 # Spacecraft Telemetry Anomaly Detection
 
+![Concept illustration of a research satellite above Earth for Spacecraft Telemetry Anomaly Detection](assets/spacecraft-telemetry-cover.webp)
+
+<sub>Concept cover created with ImageGen. The plots and GIFs below use recorded telemetry and saved benchmark results.</sub>
+
 Project 1 of the Digantara portfolio. A CPU benchmark and scoring tool for historical satellite telemetry. It compares a statistical forecaster and a compact PyTorch model on two independent releases, then measures what changes when blocks of observations are missing. A separate supervised comparison measures the benefit of labeled ESA training segments.
+
+## Animated examples
+
+### NASA/JPL telemetry replay
+
+![Archived SMAP channel E-13 replay showing a labeled interval, one CNN alert inside it, and two alerts outside it](assets/nasa-telemetry-replay.gif)
+
+A short window from the historical SMAP E-13 trace. The blue band marks a reference anomaly. Cyan marks the CNN alert inside the band, and orange marks alerts outside it. [Full telemetry review](example/nasa-telemetry-review.png)
+
+### Shadow replay and alert policy
+
+![Loop comparing recorded alert outcomes, the missing-data stress test, and restart and rollback verification](assets/shadow-policy-results.gif)
+
+The animation compares the original and validation-selected rolling policies on the historical NASA test, then shows the local restart, retry, drift, and rollback checks. [Saved replay verification](example/shadow-verification.json)
 
 ![Clean and missing-data anomaly F1 from held-out spacecraft telemetry](example/benchmark-comparison.png)
 
 ## Shadow replay upgrades
 
 A validation-selected rolling policy reduced unmatched alerts on the historical NASA test from **438 to 375**, while the number of matched events went from **58 to 56**. The restartable replay validates the telemetry schema, journals alerts and checkpoints, monitors data quality, and supports versioned rollback. A local test replay verified restarts and rollback on **12,258 recorded readings** with controlled input faults. [Shadow runbook](SHADOW_MODE.md) · [Policy comparison](example/policy-validation.json) · [Replay verification](example/shadow-verification.json)
+
+![Historical NASA alert count, matched events, and median detection delay for both rolling policies](assets/shadow-policy-summary.webp)
 
 ## Results
 
@@ -63,3 +83,10 @@ The command writes `scores.csv` and `quality.json`. NASA alerts are reported as 
 ## Data sources
 
 [ESA OPS-SAT release](https://zenodo.org/records/15108715) · [OPS-SAT benchmark paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12041257/) · [NASA/JPL Telemanom study](https://arxiv.org/abs/1802.04431) · [NASA test archive mirror](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl)
+
+<details>
+<summary>Cover generation prompt</summary>
+
+Create a wide GitHub cover illustration for Spacecraft Telemetry Anomaly Detection. Show a plausible civilian research satellite at the right above a softly lit blue Earth limb, against dark navy space. Add a restrained abstract cyan telemetry trace near the satellite. On the left render exactly “SPACECRAFT TELEMETRY” and “ANOMALY DETECTION” in large, crisp white type. Keep the background quiet and the title mobile-readable. No logos, extra text, or chart numbers.
+
+</details>
